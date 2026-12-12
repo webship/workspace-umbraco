@@ -1,0 +1,13 @@
+{
+  "--install --add-users` from a sites folder (dev, test, sandboxes, demos):": "--install --add-users` من مجلد مواقع (dev وtest وsandboxes وdemos):",
+  ".ddev.site, its back office at https://": ".ddev.site، ولوحة إدارته على https://",
+  "\"` runs dotnet in the container, `--rebuild` publishes again and restarts,": "\"` يشغّل dotnet في الحاوية، و`--rebuild` ينشر من جديد ويعيد التشغيل،",
+  "` says what the site is; `--dotnet \"": "` يبيّن ماهية الموقع؛ و`--dotnet \"",
+  "` sets up webship-js with the Umbraco step pack; `--run` runs the suite.": "` يُعدّ webship-js مع حزمة خطوات Umbraco؛ و`--run` يشغّل مجموعة الاختبارات.",
+  "`bash cmd-tools-testing.sh": "`bash cmd-tools-testing.sh",
+  "`bash cmd-tools-umbraco-cli.sh": "`bash cmd-tools-umbraco-cli.sh",
+  "`bash cmd-umbraco-project.sh": "`bash cmd-umbraco-project.sh",
+  "at https://": "على https://",
+  "Umbraco": "Umbraco",
+  "A builder for Umbraco sites with the official starter kit and the default accounts, and the dotnet tool": "منشئ لمواقع Umbraco مع حزمة البداية الرسمية والحسابات الافتراضية، وأداة dotnet"
+}

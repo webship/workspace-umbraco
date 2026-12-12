@@ -1,0 +1,11 @@
+[
+  "--install --add-users` from a sites folder (dev, test, sandboxes, demos):",
+  ".ddev.site, its back office at https://",
+  "\"` runs dotnet in the container, `--rebuild` publishes again and restarts,",
+  "` says what the site is; `--dotnet \"",
+  "` sets up webship-js with the Umbraco step pack; `--run` runs the suite.",
+  "`bash cmd-tools-testing.sh",
+  "`bash cmd-tools-umbraco-cli.sh",
+  "`bash cmd-umbraco-project.sh",
+  "at https://"
+]
