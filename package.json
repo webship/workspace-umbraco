@@ -1,0 +1,107 @@
+{
+  "name": "@webship.co/workspace-umbraco",
+  "version": "1.0.0",
+  "description": "Umbraco for Webship Workspace: the builder (`cmd-umbraco-project.sh`, a site made with `dotnet new umbraco` from the official templates at the current release, with the official starter kit, installed unattended on SQLite, published and run in the Production environment by a container with the .NET SDK of its official image, with the default accounts made through the site's own Management API) and the CLI tool that runs `dotnet` in the container in every sites folder, the default accounts, the Umbraco step pack wired into the testing setup, and its AI items in their folders: two agents, a skill, a command and two prompts.",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "license": "ISC",
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webship/workspace-umbraco.git"
+  },
+  "files": [
+    "dist/src",
+    "ai",
+    "commands",
+    "features",
+    "scripts",
+    "testing",
+    "README.md",
+    "i18n"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "i18n": "node ${WORKSPACE_APP:-node_modules/@webship.co/workspace/core/workspace-app}/i18n-extract.mts --dir ."
+  },
+  "workspacePlugin": {
+    "name": "umbraco",
+    "label": "Umbraco",
+    "summary": "A builder for Umbraco sites with the official starter kit and the default accounts, and the dotnet tool",
+    "needs": [
+      [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "ai-agents",
+      "ai-skills",
+      "ai-commands",
+      "ai-prompts"
+    ],
+    "commands": {
+      "types": [
+        "sites"
+      ],
+      "workspaces": [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "files": [
+        "commands/cmd-umbraco-project.sh",
+        "commands/cmd-tools-umbraco-cli.sh"
+      ]
+    },
+    "scripts": {
+      "functions": [
+        "scripts/functions/fun-umbraco.sh"
+      ],
+      "args": [
+        "scripts/args/arg-umbraco.sh",
+        "scripts/args/arg-umbraco-cli.sh"
+      ],
+      "machine": [
+        "scripts/app/umbraco-site.py",
+        "testing/site.feature"
+      ]
+    },
+    "ai": {
+      "agents": [
+        "ai/agents/umbraco-site-builder.md",
+        "ai/agents/umbraco-tester.md"
+      ],
+      "skills": [
+        "ai/skills/umbraco-scenarios"
+      ],
+      "commands": [
+        "ai/commands/umbraco-test.md"
+      ],
+      "prompts": [
+        "ai/prompts/umbraco-build-and-test.md",
+        "ai/prompts/umbraco-scenarios-for-an-area.md"
+      ]
+    },
+    "features": [
+      "features/umbraco.feature"
+    ],
+    "translations": {
+      "ar": "i18n/ar.json"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@webship.co/workspace-plugin-api": "^1.0.14",
+    "typescript": "^5.9.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
