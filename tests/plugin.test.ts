@@ -97,6 +97,7 @@ test('the site script is the step pack\'s: the accounts, the member, the counts 
   assert.match(py, /password = sys\.stdin\.readline\(\)/, 'the password on standard input');
   for (const c of ['accounts', 'cancel', 'counts', 'tidy']) assert.ok(py.includes(`'${c}'`), `the command ${c}`);
   assert.match(py, /X-Forwarded-Proto/, 'it talks to the site on its own port from inside the container');
+  assert.match(py, /'\/user\/disable'/, 'an account that has logged in is disabled, as the site keeps it for its history');
 });
 
 test('each agent is a definition the AI Agents folder can list: named after its file, described, on the fable model', () => {
