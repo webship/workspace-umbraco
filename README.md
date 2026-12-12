@@ -2,7 +2,7 @@
 
 Umbraco for the [Webship Workspace](https://github.com/webship/workspace) dashboard: a builder that makes a real
 Umbraco site in containers (a site made with `dotnet new umbraco` from the official templates, at the current release
-or on the long-term-support line, with the official starter kit, installed unattended on SQLite, published and run in
+(the 19.x line), with the official starter kit, installed unattended on SQLite, published and run in
 the Production environment with the .NET SDK of its official image), a tool that runs `dotnet` for the site, the
 default accounts made through the site's own Management API, the
 [Umbraco step pack](https://github.com/webship/umbraco-steps) wired into the workspace's testing setup, and its AI
@@ -91,7 +91,7 @@ plugin keeps the shape of the reference and changes only this:
 | --- | --- | --- |
 | Project | `--project-type=wordpress`, nginx and PHP | `--project-type=generic --webserver-type=generic --docroot=app --omit-containers=db`: the web container runs the published site as a daemon and the router sends ports 80 and 443 of the project's address to its port (5000); no database of the container tool's own |
 | Recognised by | The DDEV project type | The file `.ddev/config.umbraco.yaml`: the daemon of the site, its port, its settings, and the plugin's claim on the project |
-| The runtime | PHP of the web image | The .NET SDK of the release (11.0 for 19.0.0, 10.0 for the 17.x line), copied from its official image into the web image (`.ddev/web-build/Dockerfile.umbraco`); the web container capped at 1.5 GB |
+| The runtime | PHP of the web image | The .NET SDK of the release (11.0 for the 19.x line), copied from its official image into the web image (`.ddev/web-build/Dockerfile.umbraco`); the web container capped at 1.5 GB |
 | Getting the code | `wp core download` | `dotnet new install Umbraco.Templates::<release>`, then `dotnet new umbraco` in the web container; NuGet keeps its downloads in the project (`.nuget/`) |
 | Install | `wp core install` | `--install`: the official starter kit and the unattended install, its first account read once from a file only the project's user reads, removed after |
 | Database | The container tool's | SQLite, in `data/` of the project |
@@ -112,7 +112,7 @@ Run them from a sites folder. `--help` is safe on both.
 ```bash
 cd ~/workspace/dev
 bash cmd-umbraco-project.sh umbracosite --install --add-users                            # the current release, 19.0.0
-bash cmd-umbraco-project.sh umbracolts --umbraco-version 17.9.0 --install --add-users    # the long-term-support line
+bash cmd-umbraco-project.sh umbracosite --umbraco-version 19.0.0 --install --add-users  # a release of the 19.x line
 bash cmd-umbraco-project.sh umbracobare                                                  # the template as it is
 ```
 
@@ -120,7 +120,7 @@ bash cmd-umbraco-project.sh umbracobare                                         
 | --- | --- |
 | `--install` | The official starter kit (`Umbraco.TheStarterKit` of the site's release: pages, a blog, media, a contact form) and the unattended install on SQLite with the administrator account. Without it the template is built as it is, and the browser shows the installer |
 | `--add-users` | With `--install`: the accounts editor and writer, and the member `member@example.com` in the member group Subscribers |
-| `--umbraco-version <x.y.z>` | The release of the official templates, and so of the site: `19.0.0` (the current one) by default, or a 17.x release (long-term support, on .NET 10) |
+| `--umbraco-version <x.y.z>` | The release of the official templates, and so of the site: a 19.x release, `19.0.0` (the current one) by default. The 17.x long-term-support line is not offered yet: its Management API signs in with tokens, which the accounts step does not do |
 | `--launch` | Open the back office when the site is ready |
 
 The site answers at `https://umbracosite.ddev.site`, its back office at `/umbraco`. A project of the same name is

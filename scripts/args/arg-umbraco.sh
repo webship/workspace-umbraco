@@ -13,7 +13,7 @@ parser.add_argument('-a', '--add-users',
                     help='With --install, add the other default accounts (editor in the Editors group, writer in the Writers group) and the member member@example.com in the member group Subscribers: the ones the test scenarios log in as.')
 parser.add_argument('-u', '--umbraco-version',
                     default="",
-                    help='The release of the official templates, and so of the site: 19.0.0 (the current one) by default, or a 17.x release (the long-term-support line, on .NET 10). Example: --umbraco-version 17.9.0')
+                    help='The release of the official templates, and so of the site: a 19.x release, 19.0.0 (the current one) by default. The 17.x long-term-support line is not offered yet (its Management API signs in with tokens). Example: --umbraco-version 19.0.0')
 parser.add_argument('-l', '--launch',
                     action='store_true',
                     default=False,

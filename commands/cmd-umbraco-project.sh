@@ -5,7 +5,7 @@
 # Installed by the Umbraco plugin (plugins.sh --install umbraco); __WORKSPACE__ is the workspace it was installed into.
 #
 # Build an Umbraco site in a container: a site made with `dotnet new umbraco` from the official templates, at the
-# current release (or a 17.x release of the long-term-support line), on SQLite, published and run in the Production
+# current release (a 19.x release), on SQLite, published and run in the Production
 # environment by the web container at https://<name>.ddev.site, its back office at /umbraco. With --install the site
 # gets the official starter kit and installs itself unattended (the administrator account); with --add-users also the
 # other default accounts (editor, writer) and a member.

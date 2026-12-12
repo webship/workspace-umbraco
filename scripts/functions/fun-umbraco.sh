@@ -23,8 +23,8 @@
 readonly UMBRACO_STEPS_PACKAGE='@webship-js/umbraco-steps';
 readonly UMBRACO_STEPS_VERSION='^2.0.0';
 
-# The release of the official templates the builder makes a site at when none is asked for (the current one; a 17.x
-# release is the long-term-support line), where the project lives in the web container, the port the site listens on,
+# The release of the official templates the builder makes a site at when none is asked for (the current one; the
+# builder takes a 19.x release), where the project lives in the web container, the port the site listens on,
 # and the memory cap of the web container (the SDK's build and the site).
 readonly UMBRACO_DEFAULT_VERSION='19.0.0';
 readonly UMBRACO_ROOT='/var/www/html';
@@ -90,10 +90,9 @@ function umbraco_namespace() {
   printf '%s' "${out}" ;
 }
 
-# The .NET release of the SDK a release of the templates needs: 10.0 for the 17.x line, 11.0 for 18 and 19.
+# The .NET release of the SDK a release of the templates needs: 11.0 for 19.
 function umbraco_dotnet_version() {
   case "${1%%.*}" in
-    17) echo '10.0' ;;
     *) echo '11.0' ;;
   esac
 }
@@ -217,8 +216,8 @@ function umbraco_build() {
   local project_path="${WORKSPACE_ROOT}/${doc_name}/${PROJECT_NAME}" ;
   local app_name dotnet_version install='false' ;
 
-  if ! [[ "${version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] ; then
-    echo "--umbraco-version takes a release of the official templates (19.0.0, or a 17.x release of the long-term-support line), not ${version}. Nothing was changed." ;
+  if ! [[ "${version}" =~ ^19\.[0-9]+\.[0-9]+$ ]] ; then
+    echo "--umbraco-version takes a 19.x release of the official templates (19.0.0 by default), not ${version}: the 17.x long-term-support line signs in to its Management API with tokens, which the accounts step does not do yet. Nothing was changed." ;
     exit 1 ;
   fi
   if [ "${ADD_USERS}" == 'yes' ] && [ "${INSTALL}" != 'yes' ] ; then

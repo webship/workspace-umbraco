@@ -114,7 +114,7 @@ test('a site built without --install has no default accounts: the tools say so a
 
 test('the claim file and the web image: the daemon, the port, the settings, the memory cap, the SDK of the official image', () => {
   const p = project('umbraco');
-  const r = bash(`umbraco_write_ddev_config "${p.dir}" 10.0 MySite https://mysite.ddev.site true`);
+  const r = bash(`umbraco_write_ddev_config "${p.dir}" 11.0 MySite https://mysite.ddev.site true`);
   assert.strictEqual(r.status, 0, r.stderr);
   const claim = fs.readFileSync(path.join(p.dir, '.ddev', 'config.umbraco.yaml'), 'utf8');
   assert.match(claim, /container_port: 5000\n    http_port: 80\n    https_port: 443/);
@@ -127,14 +127,14 @@ test('the claim file and the web image: the daemon, the port, the settings, the 
   const memory = fs.readFileSync(path.join(p.dir, '.ddev', 'docker-compose.umbraco-memory.yaml'), 'utf8');
   assert.match(memory, /mem_limit: 1536m/);
   const docker = fs.readFileSync(path.join(p.dir, '.ddev', 'web-build', 'Dockerfile.umbraco'), 'utf8');
-  assert.match(docker, /^COPY --from=mcr\.microsoft\.com\/dotnet\/sdk:10\.0 \/usr\/share\/dotnet \/usr\/share\/dotnet$/m);
+  assert.match(docker, /^COPY --from=mcr\.microsoft\.com\/dotnet\/sdk:11\.0 \/usr\/share\/dotnet \/usr\/share\/dotnet$/m);
   assert.match(docker, /ln -sf \/usr\/share\/dotnet\/dotnet \/usr\/local\/bin\/dotnet/);
 });
 
 test('the .NET release of a release of the templates, and the namespace of a site', () => {
-  const r = bash('for v in 19.0.0 18.1.0 17.9.0 ; do umbraco_dotnet_version "$v" ; done ; for n in umbracosite my-site 2go ; do umbraco_namespace "$n" ; echo ; done');
+  const r = bash('for v in 19.0.0 19.1.2 ; do umbraco_dotnet_version "$v" ; done ; for n in umbracosite my-site 2go ; do umbraco_namespace "$n" ; echo ; done');
   assert.strictEqual(r.status, 0, r.stderr);
-  assert.deepStrictEqual(r.stdout.trim().split('\n'), ['11.0', '11.0', '10.0', 'Umbracosite', 'MySite', 'Site2go']);
+  assert.deepStrictEqual(r.stdout.trim().split('\n'), ['11.0', '11.0', 'Umbracosite', 'MySite', 'Site2go']);
 });
 
 test('the testing hook adds the pack, the manager, the browser messages and the users registry, once', () => {

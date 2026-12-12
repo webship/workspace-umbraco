@@ -40,7 +40,7 @@ export function assistantContext(): string {
   return [
     'Umbraco (a plugin, @webship.co/workspace-umbraco): a site is built with',
     '`bash cmd-umbraco-project.sh <name> --install --add-users` from a sites folder (dev, test, sandboxes, demos):',
-    'a site made with `dotnet new umbraco` from the official templates (19.0.0 by default; `--umbraco-version 17.9.0` for the long-term-support line, on .NET 10),',
+    'a site made with `dotnet new umbraco` from the official templates (a 19.x release, 19.0.0 by default, with `--umbraco-version`),',
     'with the .NET SDK of the official image in the web image, on SQLite, published and run in the Production environment by the web container of a generic DDEV project',
     'at https://<name>.ddev.site, its back office at https://<name>.ddev.site/umbraco;',
     '`--install` adds the official starter kit (pages, a blog, media, a contact form) and the unattended install with the administrator account;',

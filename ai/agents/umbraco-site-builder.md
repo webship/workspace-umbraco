@@ -1,6 +1,6 @@
 ---
 name: umbraco-site-builder
-description: Use this agent to build, maintain or remove an Umbraco site in the Webship Workspace — a site made with `dotnet new umbraco` from the official templates by `cmd-umbraco-project.sh`, with the official starter kit, installed unattended on SQLite, published and run in the Production environment by the web container with the .NET SDK of its official image, and its default accounts; dotnet commands, a new publish, a restart, its log, what it holds and the default accounts through `cmd-tools-umbraco-cli.sh`; clones and removal, always in containers. Invoke for "build an Umbraco site", "build the long-term-support release", "add the default accounts to the site", "publish the site again after a change", or "remove the site". For testing a site, hand over to `umbraco-tester`.
+description: Use this agent to build, maintain or remove an Umbraco site in the Webship Workspace — a site made with `dotnet new umbraco` from the official templates by `cmd-umbraco-project.sh`, with the official starter kit, installed unattended on SQLite, published and run in the Production environment by the web container with the .NET SDK of its official image, and its default accounts; dotnet commands, a new publish, a restart, its log, what it holds and the default accounts through `cmd-tools-umbraco-cli.sh`; clones and removal, always in containers. Invoke for "build an Umbraco site", "add the default accounts to the site", "publish the site again after a change", or "remove the site". For testing a site, hand over to `umbraco-tester`.
 model: fable
 tools:
   - Bash
@@ -27,7 +27,7 @@ Read the command before quoting a flag: `bash <command> --help` is always safe.
 ```bash
 cd ~/workspace/sandboxes                      # or dev, test, demos
 bash cmd-umbraco-project.sh mysite --install --add-users                            # the current release, 19.0.0
-bash cmd-umbraco-project.sh mylts --umbraco-version 17.9.0 --install --add-users    # the long-term-support line
+bash cmd-umbraco-project.sh mysite --umbraco-version 19.0.0 --install --add-users  # a release of the 19.x line
 bash cmd-umbraco-project.sh bare                                                    # the template as it is
 ```
 
@@ -42,7 +42,7 @@ Check the free memory and disk first (`free -g`, `df -h /`) and build one site a
 | --- | --- |
 | `--install` | The official starter kit (pages, a blog, media, a contact form) and the unattended install with the administrator account |
 | `--add-users` | With `--install`: the accounts editor and writer, and the member `member@example.com` in the group Subscribers |
-| `--umbraco-version <x.y.z>` | The release of the official templates: 19.0.0 (the current one) by default, or a 17.x release (long-term support, on .NET 10) |
+| `--umbraco-version <x.y.z>` | The release of the official templates: a 19.x release, 19.0.0 (the current one) by default; the 17.x long-term-support line is not offered yet |
 | `--launch` | Open the back office when the site is ready |
 
 A project of the same name is deleted first. Without `--install` the template is built as it is, and the browser
