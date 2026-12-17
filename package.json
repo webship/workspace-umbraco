@@ -1,6 +1,6 @@
 {
   "name": "@webship.co/workspace-umbraco",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Umbraco for Webship Workspace: the builder (`cmd-umbraco-project.sh`, a site made with `dotnet new umbraco` from the official templates at the current release, with the official starter kit, installed unattended on SQLite, published and run in the Production environment by a container with the .NET SDK of its official image, with the default accounts made through the site's own Management API) and the CLI tool that runs `dotnet` in the container in every sites folder, the default accounts, the Umbraco step pack wired into the testing setup, and its AI items in their folders: two agents, a skill, a command and two prompts.",
   "main": "dist/src/index.js",
   "types": "dist/src/index.d.ts",

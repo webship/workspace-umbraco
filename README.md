@@ -1,5 +1,9 @@
 # @webship.co/workspace-umbraco
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-umbraco) · [GitHub](https://github.com/webship/workspace-umbraco) · [Issues](https://github.com/webship/workspace-umbraco/issues) · [Releases](https://github.com/webship/workspace-umbraco/releases) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 Umbraco for the [Webship Workspace](https://github.com/webship/workspace) dashboard: a builder that makes a real
 Umbraco site in containers (a site made with `dotnet new umbraco` from the official templates, at the current release
 (the 19.x line), with the official starter kit, installed unattended on SQLite, published and run in
@@ -17,7 +21,7 @@ It is made from the reference platform plugin, `@webship.co/workspace-wordpress`
 ASP.NET Core plugin runs its app: a generic project whose web container runs the site as a daemon, with the router of
 the container tool sending the project's address to the site's port.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
@@ -26,6 +30,8 @@ bash core/scripts/plugins.sh --activate umbraco --with-needs                    
 bash core/scripts/plugins.sh --install umbraco                                      # commands, functions, args, AI items
 bash core/scripts/plugins.sh --configure umbraco                                    # nothing to configure: it has no settings file
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require umbraco --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page. `--install` is idempotent.
 `--uninstall` removes what it placed; an AI item you edited stays. `--remove umbraco` then takes the package out of
@@ -102,6 +108,18 @@ plugin keeps the shape of the reference and changes only this:
 
 No public domain, no hosted service, no paid add-on and no account anywhere: the site answers at
 `https://<name>.ddev.site` through the container tool's router.
+
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of Umbraco (the build makes them with its own tools).
+
+| User | Role in Umbraco | What they can do |
+| --- | --- | --- |
+| `administrator` | Administrators | Everything |
+| `editor` | Editors | Creates, updates and publishes content |
+| `writer` | Writers | Creates and updates content, cannot publish |
+
+Roles as Umbraco documents them: https://docs.umbraco.com/umbraco-cms/fundamentals/data/users/
 
 ## The commands
 
